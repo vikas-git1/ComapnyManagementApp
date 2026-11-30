@@ -1,0 +1,62 @@
+<div class="page-container">
+
+    <div class="list-card">
+
+        <div class="page-header">
+            <h2>Company List</h2>
+
+            <a routerLink="/companies/create" class="create-btn">
+                + Create Company
+            </a>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Company Name</th>
+                        <th>Main Address</th>
+                        <th>Sale Address</th>
+                        <th>Pin Code</th>
+                        <th>Contact Number</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for (company of companies(); track company.id) {
+                    <tr>
+                        <td>{{ company.id }}</td>
+                        <td>{{ company.name }}</td>
+                        <td>{{ company.mainAddress }}</td>
+                        <td>{{ company.saleAddress }}</td>
+                        <td>{{ company.pinCode }}</td>
+                        <td>{{ company.contactNumber }}</td>
+                        <td>{{ company.email }}</td>
+                        <td class="action-buttons">
+                            <a [routerLink]="['/companies/edit', company.id]" class="edit-btn">
+                                Edit
+                            </a>
+                            <button type="button" class="delete-btn" (click)="deleteCompany(company.id)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                    } @empty {
+                    <tr>
+                        <td colspan="8" class="empty-message">
+                            No companies found.
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

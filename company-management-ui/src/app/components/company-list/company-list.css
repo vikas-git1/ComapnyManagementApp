@@ -1,0 +1,186 @@
+
+/* Page container */
+.page-container {
+    min-height: 100vh;
+    background-color: #f3f6fb;
+    padding: 40px 25px;
+}
+
+/* Main card */
+.list-card {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Heading and Create button */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #2563eb;
+    font-size: 26px;
+    margin: 0;
+}
+
+/* Create Company button - Green */
+.create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #16a34a;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid #16a34a;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.create-btn:hover {
+    background-color: #15803d;
+    border-color: #15803d;
+    box-shadow: 0 3px 8px rgba(22, 163, 74, 0.25);
+    transform: translateY(-1px);
+}
+
+.create-btn:active {
+    transform: translateY(0);
+}
+
+/* Table container */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+}
+
+/* Table header */
+thead {
+    background-color: #2563eb;
+    color: white;
+}
+
+th {
+    font-size: 15px;
+    padding: 14px 12px;
+    text-align: left;
+    font-weight: bold;
+    color: white;
+    white-space: nowrap;
+    border-right: 1px solid #e5e7eb;
+}
+
+/* Table data */
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+    color: #374151;
+}
+
+/* Remove last column right border */
+th:last-child,
+td:last-child {
+    border-right: none;
+}
+
+/* Alternate row colors */
+tbody tr:nth-child(even) {
+    background-color: #f3f4f6;
+}
+
+/* Row hover effect */
+tbody tr:hover {
+    background-color: #dbeafe;
+    transition: background-color 0.2s ease;
+}
+
+/* Action buttons */
+.action-buttons {
+    white-space: nowrap;
+}
+
+/* Common Edit and Delete button styling */
+.edit-btn,
+.delete-btn {
+    display: inline-block;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Edit button - Blue */
+.edit-btn {
+    background-color: #2563eb;
+}
+
+.edit-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Delete button - Red */
+.delete-btn {
+    background-color: #dc2626;
+    margin-left: 8px;
+}
+
+.delete-btn:hover {
+    background-color: #b91c1c;
+}
+
+/* Empty table message */
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+
+    .page-container {
+        padding: 20px 10px;
+    }
+
+    .list-card {
+        padding: 15px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+}

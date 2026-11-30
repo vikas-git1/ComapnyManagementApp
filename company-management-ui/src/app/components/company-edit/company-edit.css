@@ -1,0 +1,160 @@
+
+/* Page container */
+.page-container {
+    min-height: 100vh;
+    background-color: #f3f6fb;
+    padding: 40px 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main form card */
+.form-card {
+    width: 100%;
+    max-width: 850px;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Form header */
+.form-header {
+    background-color: #2563eb;
+    color: white;
+    padding: 25px 35px;
+}
+
+.form-header h2 {
+    font-size: 26px;
+    margin: 0;
+    text-align: left;
+    color: white;
+}
+
+.form-header p {
+    font-size: 14px;
+    margin: 8px 0 0;
+    color: #dbeafe;
+}
+
+/* Form body */
+.form-body {
+    padding: 30px 35px;
+}
+
+/* Two-column form layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* Form groups */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+/* Labels */
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+/* Input fields */
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+    color: #374151;
+    background-color: white;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input::placeholder {
+    color: #9ca3af;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Form footer */
+.form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 35px;
+    background-color: #f9fafb;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Common button styling */
+button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Cancel button */
+.cancel-btn {
+    background-color: #e5e7eb;
+    color: #374151;
+}
+
+.cancel-btn:hover {
+    background-color: #d1d5db;
+}
+
+/* Update button - Blue */
+.update-btn {
+    background-color: #2563eb;
+    color: white;
+}
+
+.update-btn:hover {
+    background-color: #1d4ed8;
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+
+    .page-container {
+        padding: 20px 10px;
+    }
+
+    .form-header {
+        padding: 22px;
+    }
+
+    .form-body {
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .form-footer {
+        padding: 18px 22px;
+    }
+
+    button {
+        flex: 1;
+    }
+}
