@@ -1,1 +1,41 @@
-<router-outlet />
+
+<div class="app-shell">
+
+  <header class="topbar">
+
+    <a routerLink="/companies" class="brand">
+      <span class="brand-icon">C</span>
+      <span class="brand-name">Company<span>Hub</span></span>
+    </a>
+
+    <nav class="main-nav">
+      <a
+        routerLink="/companies"
+        routerLinkActive="nav-active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Companies
+      </a>
+
+      <a
+        routerLink="/companies/create"
+        routerLinkActive="nav-active">
+        <span class="plus-icon">＋</span>
+        Add Company
+      </a>
+    </nav>
+
+    <div class="topbar-right">
+      <span class="status-dot"></span>
+      <span class="status-text">System Online</span>
+      <div class="user-avatar">A</div>
+    </div>
+
+  </header>
+
+  <main class="main-area">
+    <div class="page-content">
+      <router-outlet />
+    </div>
+  </main>
+
+</div>

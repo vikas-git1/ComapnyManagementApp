@@ -1,41 +1,56 @@
-import { Injectable } from "@angular/core";
-import { Company } from "../models/company.model";
-import { HttpClient } from "@angular/common/http";
-import { Observable } from "rxjs";
-export type CompanyPayload = Omit<Company, "id">;
+
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Company } from '../models/company.model';
+import { environment } from '../../environments/environment';
+
+export type CompanyPayload = Omit<Company, 'id'>;
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
-
 export class CompanyService {
-    private apiUrl = 'https://localhost:7212/api/Company';
 
-    constructor(private http: HttpClient) { }
+  private apiUrl = `${environment.apiUrl}/Company`;
 
+  constructor(private http: HttpClient) {}
 
-    // Get Companies
-    getAll(): Observable<Company[]> {
-        return this.http.get<Company[]>(this.apiUrl);
+  // Get all companies
+  getAll(): Observable<Company[]> {
+    return this.http.get<Company[]>(this.apiUrl);
+  }
+
+  // Get company by ID
+  getById(id: number): Observable<Company> {
+    return this.http.get<Company>(`${this.apiUrl}/${id}`);
+  }
+
+  // Create company
+  create(company: FormData): Observable<Company> {
+    return this.http.post<Company>(this.apiUrl, company);
+  }
+
+  // Update company
+  update(id: number, company: FormData): Observable<Company> {
+    return this.http.put<Company>(`${this.apiUrl}/${id}`, company);
+  }
+
+  // Delete company
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  // Get complete image URL
+  getImageUrl(path: string | null): string | null {
+    if (!path) {
+      return null;
     }
 
-    // Get Company by ID
-    getById(id: number): Observable<Company> {
-        return this.http.get<Company>(`${this.apiUrl}/${id}`)
+    if (path.startsWith('http')) {
+      return path;
     }
 
-    // Create Company
-    create(company: CompanyPayload): Observable<Company> {
-        return this.http.post<Company>(this.apiUrl, company);
-    }
-    //Update Company  
-    update(id: number, company: CompanyPayload): Observable<Company> {
-        return this.http.put<Company>(`${this.apiUrl}/${id}`, company);
-    }
-
-    //   Delete Company
-    delete(id: number): Observable<void> {
-        return this.http.delete<void>(`${this.apiUrl}/${id}`);
-    }
-
+    return `${environment.apiBaseUrl}/${path.replace(/^\/+/, '')}`;
+  }
 }

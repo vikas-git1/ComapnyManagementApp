@@ -1,62 +1,193 @@
+
 <div class="page-container">
 
-    <div class="list-card">
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">WORKSPACE / DIRECTORY</span>
+      <h1 class="page-title">Companies</h1>
+      <p class="page-subtitle">
+        Manage your companies, business details and brand information.
+      </p>
+    </div>
 
-        <div class="page-header">
-            <h2>Company List</h2>
+    <a routerLink="/companies/create" class="btn btn-primary">
+      <span class="btn-plus">＋</span>
+      Add Company
+    </a>
+  </div>
 
-            <a routerLink="/companies/create" class="create-btn">
-                + Create Company
-            </a>
-        </div>
+  <!-- Statistics -->
+  <div class="stats-grid">
 
-        <div class="table-container">
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">TOTAL COMPANIES</span>
+        <span class="stat-icon stat-blue">▦</span>
+      </div>
+      <div class="stat-value">{{ companies().length }}</div>
+      <div class="stat-caption">Registered companies</div>
+    </div>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Company Name</th>
-                        <th>Main Address</th>
-                        <th>Sale Address</th>
-                        <th>Pin Code</th>
-                        <th>Contact Number</th>
-                        <th>Email</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">COMPANY LOGOS</span>
+        <span class="stat-icon stat-purple">▣</span>
+      </div>
+      <div class="stat-value">{{ companiesWithLogo }}</div>
+      <div class="stat-caption">Companies with a logo</div>
+    </div>
 
-                <tbody>
-                    @for (company of companies(); track company.id) {
-                    <tr>
-                        <td>{{ company.id }}</td>
-                        <td>{{ company.name }}</td>
-                        <td>{{ company.mainAddress }}</td>
-                        <td>{{ company.saleAddress }}</td>
-                        <td>{{ company.pinCode }}</td>
-                        <td>{{ company.contactNumber }}</td>
-                        <td>{{ company.email }}</td>
-                        <td class="action-buttons">
-                            <a [routerLink]="['/companies/edit', company.id]" class="edit-btn">
-                                Edit
-                            </a>
-                            <button type="button" class="delete-btn" (click)="deleteCompany(company.id)">
-                                Delete
-                            </button>
-                        </td>
-                    </tr>
-                    } @empty {
-                    <tr>
-                        <td colspan="8" class="empty-message">
-                            No companies found.
-                        </td>
-                    </tr>
-                    }
-                </tbody>
-            </table>
+    <div class="stat-card">
+      <div class="stat-top">
+        <span class="stat-label">BACKGROUND IMAGES</span>
+        <span class="stat-icon stat-orange">▧</span>
+      </div>
+      <div class="stat-value">{{ companiesWithBackground }}</div>
+      <div class="stat-caption">Companies with a background</div>
+    </div>
 
-        </div>
+  </div>
+
+  <!-- Company Directory -->
+  <section class="content-card">
+
+    <div class="directory-header">
+      <div>
+        <h2 class="card-heading">Company directory</h2>
+        <p class="card-description">
+          All your registered companies in one place.
+        </p>
+      </div>
+
+      <span class="count-pill">
+        {{ companies().length }} records
+      </span>
+    </div>
+
+    <div class="table-wrapper">
+
+      <table class="company-table">
+
+        <thead>
+          <tr>
+            <th>COMPANY</th>
+            <th>MAIN ADDRESS</th>
+            <th>SALE ADDRESS</th>
+            <th>PIN CODE</th>
+            <th>CONTACT</th>
+            <th>EMAIL</th>
+            <th>BACKGROUND</th>
+            <th class="actions-heading">ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (company of companies(); track company.id) {
+            <tr    [routerLink]="['/companies/edit', company.id]">
+
+              <!-- Company Identity -->
+              <td>
+                <div class="company-identity">
+
+                  @if (company.logoUrl) {
+                    <img
+                      [src]="getImageUrl(company.logoUrl)"
+                      class="company-logo"
+                      alt="Company logo">
+                  } @else {
+                    <div class="company-logo-placeholder">
+                      {{ company.name.charAt(0).toUpperCase() }}
+                    </div>
+                  }
+
+                  <div class="company-identity-text">
+                    <strong>{{ company.name }}</strong>
+                    <span>ID #{{ company.id }}</span>
+                  </div>
+
+                </div>
+              </td>
+
+              <td class="address-cell">{{ company.mainAddress }}</td>
+              <td class="address-cell">{{ company.saleAddress }}</td>
+
+              <td>
+                <span class="pin-code">{{ company.pinCode }}</span>
+              </td>
+
+              <td class="contact-cell">{{ company.contactNumber }}</td>
+              <td class="email-cell">{{ company.email }}</td>
+
+              <!-- Background Image -->
+              <td>
+                @if (company.backgroundImageUrl) {
+                  <img
+                    [src]="getImageUrl(company.backgroundImageUrl)"
+                    class="company-background"
+                    alt="Company background">
+                } @else {
+                  <span class="muted-text">Not uploaded</span>
+                }
+              </td>
+
+              <!-- Actions -->
+              <td>
+                <div class="action-buttons">
+
+                  <a
+                    [routerLink]="['/companies/edit', company.id]"
+                    class="icon-action edit-action"
+                    title="Edit company">
+                    ✎
+                  </a>
+
+                  <button
+                    type="button"
+                    class="icon-action delete-action"
+                    title="Delete company"
+                    (click)="deleteCompany(company.id)">
+                    ×
+                  </button>
+
+                </div>
+              </td>
+
+            </tr>
+          } @empty {
+
+            <tr>
+              <td colspan="8">
+                <div class="empty-state">
+                  <div class="empty-state-icon">▦</div>
+                  <h3>No companies found</h3>
+                  <p>Your company directory is currently empty.</p>
+
+                  <a routerLink="/companies/create" class="btn btn-primary">
+                    ＋ Add your first company
+                  </a>
+                </div>
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
 
     </div>
+
+    <div class="table-footer">
+      <span>
+        Showing <strong>{{ companies().length }}</strong> registered companies
+      </span>
+      <span class="footer-indicator">
+        <span></span> Directory updated
+      </span>
+    </div>
+
+  </section>
 
 </div>

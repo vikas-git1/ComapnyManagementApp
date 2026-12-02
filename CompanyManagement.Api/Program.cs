@@ -48,6 +48,9 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseStaticFiles();
+
+
 // Apply CORS policy
 app.UseCors("AllowAngular");
 

@@ -1,4 +1,5 @@
-﻿using CompanyManagement.Api.DTOs;
+﻿
+using CompanyManagement.Api.DTOs;
 using CompanyManagement.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -6,14 +7,16 @@ namespace CompanyManagement.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class CompanyController: ControllerBase
+    public class CompanyController : ControllerBase
     {
         private readonly ICompanyService _service;
+
         public CompanyController(ICompanyService service)
         {
             _service = service;
         }
 
+        // GET ALL COMPANIES
         [HttpGet]
         public async Task<IActionResult> GetAllCompanies()
         {
@@ -21,37 +24,58 @@ namespace CompanyManagement.Api.Controllers
             return Ok(companies);
         }
 
+        // GET COMPANY BY ID
         [HttpGet("{id}")]
         public async Task<IActionResult> GetCompanyById(int id)
         {
             var company = await _service.GetCompanyByIdAsync(id);
-            return company != null ? Ok(company) : NotFound();
+
+            return company != null
+                ? Ok(company)
+                : NotFound();
         }
 
+        // CREATE COMPANY WITH IMAGES
         [HttpPost]
-
-        public async Task<IActionResult> CreateCompany(CreateCompanyDto dto)
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> CreateCompany(
+            [FromForm] CreateCompanyDto dto)
         {
-            var createdCompany = await _service.CreateCompanyAsync(dto);
+            var createdCompany =
+                await _service.CreateCompanyAsync(dto);
+
             return CreatedAtAction(
-                 nameof(GetCompanyById),
-                 new { id = createdCompany.Id },
-                 createdCompany
-             );
+                nameof(GetCompanyById),
+                new { id = createdCompany.Id },
+                createdCompany
+            );
         }
 
+        // UPDATE COMPANY WITH OPTIONAL IMAGES
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateCompany(int id, UpdateCompanyDto dto)
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> UpdateCompany(
+            int id,
+            [FromForm] UpdateCompanyDto dto)
         {
-            var updatedCompany = await _service.UpdateCompanyAsync(id, dto);
-            return updatedCompany == null ? NotFound() : Ok(updatedCompany);
+            var updatedCompany =
+                await _service.UpdateCompanyAsync(id, dto);
+
+            return updatedCompany == null
+                ? NotFound()
+                : Ok(updatedCompany);
         }
 
+        // DELETE COMPANY
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCompany(int id)
         {
-            var deletedCompany = await _service.DeleteCompanyAsync(id);
-            return deletedCompany == true ? NoContent() : NotFound();
+            var deletedCompany =
+                await _service.DeleteCompanyAsync(id);
+
+            return deletedCompany
+                ? NoContent()
+                : NotFound();
         }
     }
 }

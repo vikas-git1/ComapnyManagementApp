@@ -16,6 +16,10 @@
 
         public string Email { get; set; } = string.Empty;
 
-        
+        public IFormFile? Logo { get; set; }
+
+        public IFormFile? BackgroundImage { get; set; }
+
+
     }
 }

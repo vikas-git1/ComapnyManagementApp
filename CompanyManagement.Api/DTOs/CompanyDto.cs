@@ -1,4 +1,5 @@
-﻿namespace CompanyManagement.Api.DTOs
+﻿
+namespace CompanyManagement.Api.DTOs
 {
     public class CompanyDto
     {
@@ -16,6 +17,10 @@
 
         public string Email { get; set; } = string.Empty;
 
-        public DateTime CreateDate { get; set; }
+        public DateTime CreateDate { get; set; } = DateTime.UtcNow;
+
+        public string? LogoUrl { get; set; }
+
+        public string? BackgroundImageUrl { get; set; }
     }
 }

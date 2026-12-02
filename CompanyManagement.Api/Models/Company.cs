@@ -1,4 +1,5 @@
-﻿namespace CompanyManagement.Api.Models
+﻿
+namespace CompanyManagement.Api.Models
 {
     public class Company
     {
@@ -18,6 +19,9 @@
 
         public DateTime CreateDate { get; set; } = DateTime.UtcNow;
 
+        // Image paths
+        public string? LogoUrl { get; set; }
 
+        public string? BackgroundImageUrl { get; set; }
     }
 }

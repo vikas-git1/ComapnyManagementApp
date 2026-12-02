@@ -1,85 +1,213 @@
 
 <div class="page-container">
 
-    <div class="form-card">
+  <!-- Page Heading -->
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">WORKSPACE / NEW COMPANY</span>
+      <h1 class="page-title">Add company</h1>
+      <p class="page-subtitle">
+        Create a company profile and add its business information.
+      </p>
+    </div>
 
-        <div class="form-header">
-            <h2>Create Company</h2>
-            <p>Enter the company details below</p>
+    <a routerLink="/companies" class="btn btn-secondary">
+      <span class="back-icon">←</span>
+      Back to companies
+    </a>
+  </div>
+
+  <form [formGroup]="companyForm" (ngSubmit)="onSubmit()">
+
+    <!-- Company Information -->
+    <section class="content-card form-card">
+
+      <div class="section-heading">
+        <div class="section-icon">▤</div>
+
+        <div>
+          <h2 class="card-heading">Company information</h2>
+          <p class="card-description">
+            Enter the basic details and contact information.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label class="form-label">
+            Company name <span>*</span>
+          </label>
+          <input
+            class="form-control"
+            type="text"
+            formControlName="name"
+            placeholder="e.g. Acme Technologies">
         </div>
 
-        <form [formGroup]="companyForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label class="form-label">
+            Email address <span>*</span>
+          </label>
+          <input
+            class="form-control"
+            type="email"
+            formControlName="email"
+            placeholder="company@example.com">
+        </div>
 
-            <div class="form-body">
+        <div class="form-group">
+          <label class="form-label">
+            Main address <span>*</span>
+          </label>
+          <input
+            class="form-control"
+            type="text"
+            formControlName="mainAddress"
+            placeholder="Enter main office address">
+        </div>
 
-                <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label">
+            Sale address <span>*</span>
+          </label>
+          <input
+            class="form-control"
+            type="text"
+            formControlName="saleAddress"
+            placeholder="Enter sales office address">
+        </div>
 
-                    <div class="form-group">
-                        <label>Company Name</label>
-                        <input
-                            type="text"
-                            formControlName="name"
-                            placeholder="Enter company name">
-                    </div>
+        <div class="form-group">
+          <label class="form-label">
+            Pin code <span>*</span>
+          </label>
+          <input
+            class="form-control"
+            type="text"
+            formControlName="pinCode"
+            placeholder="Enter pin code">
+        </div>
 
-                    <div class="form-group">
-                        <label>Main Address</label>
-                        <input
-                            type="text"
-                            formControlName="mainAddress"
-                            placeholder="Enter main address">
-                    </div>
+        <div class="form-group">
+          <label class="form-label">
+            Contact number <span>*</span>
+          </label>
+          <input
+            class="form-control"
+            type="text"
+            formControlName="contactNumber"
+            placeholder="Enter contact number">
+        </div>
 
-                    <div class="form-group">
-                        <label>Sale Address</label>
-                        <input
-                            type="text"
-                            formControlName="saleAddress"
-                            placeholder="Enter sale address">
-                    </div>
+      </div>
+    </section>
 
-                    <div class="form-group">
-                        <label>Pin Code</label>
-                        <input
-                            type="text"
-                            formControlName="pinCode"
-                            placeholder="Enter pin code">
-                    </div>
+    <!-- Company Branding -->
+    <section class="content-card form-card">
 
-                    <div class="form-group">
-                        <label>Contact Number</label>
-                        <input
-                            type="text"
-                            formControlName="contactNumber"
-                            placeholder="Enter contact number">
-                    </div>
+      <div class="section-heading">
+        <div class="section-icon image-icon">▧</div>
 
-                    <div class="form-group">
-                        <label>Email</label>
-                        <input
-                            type="email"
-                            formControlName="email"
-                            placeholder="Enter email address">
-                    </div>
+        <div>
+          <h2 class="card-heading">Company branding</h2>
+          <p class="card-description">
+            Upload your company logo and background image.
+          </p>
+        </div>
+      </div>
 
-                </div>
+      <div class="upload-grid">
 
+        <!-- Logo Upload -->
+        <div class="upload-box">
+
+          <div class="upload-heading">
+            <div>
+              <h3>Company logo</h3>
+              <p>Best for square images</p>
             </div>
+            <span class="upload-tag">LOGO</span>
+          </div>
 
-            <div class="form-footer">
+          <label class="upload-dropzone">
 
-                <button type="button" class="cancel-btn" routerLink="/">
-                    Cancel
-                </button>
+            @if (logoPreview) {
+              <img
+                [src]="logoPreview"
+                class="image-preview logo-preview"
+                alt="Company logo preview">
+            } @else {
+              <span class="upload-symbol">↑</span>
+              <strong>Upload company logo</strong>
+              <span>Click here to browse your files</span>
+            }
 
-                <button type="submit" class="submit-btn">
-                    Create Company
-                </button>
+            <input
+              class="file-input"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              (change)="onLogoSelected($event)">
 
+          </label>
+        </div>
+
+        <!-- Background Upload -->
+        <div class="upload-box">
+
+          <div class="upload-heading">
+            <div>
+              <h3>Background image</h3>
+              <p>Best for landscape images</p>
             </div>
+            <span class="upload-tag">COVER</span>
+          </div>
 
-        </form>
+          <label class="upload-dropzone">
+
+            @if (backgroundPreview) {
+              <img
+                [src]="backgroundPreview"
+                class="image-preview background-preview"
+                alt="Background image preview">
+            } @else {
+              <span class="upload-symbol">↑</span>
+              <strong>Upload background image</strong>
+              <span>Click here to browse your files</span>
+            }
+
+            <input
+              class="file-input"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              (change)="onBackgroundSelected($event)">
+
+          </label>
+        </div>
+
+      </div>
+
+      <p class="upload-note">
+        Supported formats: JPG, PNG and WEBP.
+      </p>
+
+    </section>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+
+      <a routerLink="/companies" class="btn btn-secondary">
+        Cancel
+      </a>
+
+      <button type="submit" class="btn btn-primary">
+        <span>Save company</span>
+        <span class="save-arrow">→</span>
+      </button>
 
     </div>
+
+  </form>
 
 </div>
