@@ -1,23 +1,23 @@
-
 import { Component, OnInit, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Company } from '../../models/company.model';
 import { CompanyService } from '../../services/company.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   standalone: true,
   imports: [RouterLink],
   selector: 'app-company-list',
   templateUrl: './company-list.html',
-  styleUrl: './company-list.css'
+  styleUrl: './company-list.css',
 })
 export class CompanyList implements OnInit {
-
   companies = signal<Company[]>([]);
 
-  private baseUrl = 'https://localhost:7212';
-
-  constructor(private companyService: CompanyService) {}
+  constructor(
+    private companyService: CompanyService,
+    private router: Router,
+  ) {}
 
   ngOnInit() {
     this.loadCompanies();
@@ -31,18 +31,18 @@ export class CompanyList implements OnInit {
       },
       error: (error) => {
         console.error('Error loading companies:', error);
-      }
+      },
     });
   }
 
   // Count companies with logos
   get companiesWithLogo(): number {
-    return this.companies().filter(company => !!company.logoUrl).length;
+    return this.companies().filter((company) => !!company.logoUrl).length;
   }
 
   // Count companies with background images
   get companiesWithBackground(): number {
-    return this.companies().filter(company => !!company.backgroundImageUrl).length;
+    return this.companies().filter((company) => !!company.backgroundImageUrl).length;
   }
 
   // Get complete image URL
@@ -51,17 +51,21 @@ export class CompanyList implements OnInit {
       return null;
     }
 
-    if (path.startsWith('http')) {
+    if (path.startsWith('http') || path.startsWith('https')) {
       return path;
     }
 
-    return `${this.baseUrl}/${path.replace(/^\/+/, '')}`;
+    return `${environment.apiBaseUrl}/${path.replace(/^\/+/, '')}`;
+  }
+
+  // Open Edit Company on double-clicking a row
+  editCompany(id: number) {
+    this.router.navigate(['/companies/edit', id]);
   }
 
   // Delete company
   deleteCompany(id: number) {
     if (confirm('Are you sure you want to delete this company?')) {
-
       this.companyService.delete(id).subscribe({
         next: () => {
           alert('Company deleted successfully!');
@@ -70,9 +74,8 @@ export class CompanyList implements OnInit {
         error: (error) => {
           console.error('Error deleting company:', error);
           alert('Unable to delete company.');
-        }
+        },
       });
-
     }
   }
 }

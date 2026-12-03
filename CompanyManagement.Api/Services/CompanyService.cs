@@ -104,6 +104,9 @@ namespace CompanyManagement.Api.Services
                 return null;
             }
 
+            var oldLogoUrl = existingCompany.LogoUrl;
+            var oldBackgroundImageUrl = existingCompany.BackgroundImageUrl;
+
             // Step 2: Validate newly uploaded images
             ValidateImage(dto.Logo);
             ValidateImage(dto.BackgroundImage);
@@ -167,12 +170,12 @@ namespace CompanyManagement.Api.Services
             // Step 7: Delete old images only after database update succeeds
             if (dto.Logo != null)
             {
-                TryDeleteImage(existingCompany.LogoUrl);
+                TryDeleteImage(oldLogoUrl);
             }
 
             if (dto.BackgroundImage != null)
             {
-                TryDeleteImage(existingCompany.BackgroundImageUrl);
+                TryDeleteImage(oldBackgroundImageUrl);
             }
 
             // Step 8: Return updated company

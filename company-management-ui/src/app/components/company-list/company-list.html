@@ -1,14 +1,10 @@
-
 <div class="page-container">
-
   <!-- Page Heading -->
   <div class="page-heading">
     <div>
       <span class="eyebrow">WORKSPACE / DIRECTORY</span>
       <h1 class="page-title">Companies</h1>
-      <p class="page-subtitle">
-        Manage your companies, business details and brand information.
-      </p>
+      <p class="page-subtitle">Manage your companies, business details and brand information.</p>
     </div>
 
     <a routerLink="/companies/create" class="btn btn-primary">
@@ -19,7 +15,6 @@
 
   <!-- Statistics -->
   <div class="stats-grid">
-
     <div class="stat-card">
       <div class="stat-top">
         <span class="stat-label">TOTAL COMPANIES</span>
@@ -46,29 +41,21 @@
       <div class="stat-value">{{ companiesWithBackground }}</div>
       <div class="stat-caption">Companies with a background</div>
     </div>
-
   </div>
 
   <!-- Company Directory -->
   <section class="content-card">
-
     <div class="directory-header">
       <div>
         <h2 class="card-heading">Company directory</h2>
-        <p class="card-description">
-          All your registered companies in one place.
-        </p>
+        <p class="card-description">All your registered companies in one place.</p>
       </div>
 
-      <span class="count-pill">
-        {{ companies().length }} records
-      </span>
+      <span class="count-pill"> {{ companies().length }} records </span>
     </div>
 
     <div class="table-wrapper">
-
       <table class="company-table">
-
         <thead>
           <tr>
             <th>COMPANY</th>
@@ -83,19 +70,18 @@
         </thead>
 
         <tbody>
-
           @for (company of companies(); track company.id) {
-            <tr    [routerLink]="['/companies/edit', company.id]">
-
+            <!-- Double-click row to edit -->
+            <tr (dblclick)="editCompany(company.id)" class="clickable-row">
               <!-- Company Identity -->
               <td>
                 <div class="company-identity">
-
                   @if (company.logoUrl) {
                     <img
                       [src]="getImageUrl(company.logoUrl)"
                       class="company-logo"
-                      alt="Company logo">
+                      alt="Company logo"
+                    />
                   } @else {
                     <div class="company-logo-placeholder">
                       {{ company.name.charAt(0).toUpperCase() }}
@@ -106,7 +92,6 @@
                     <strong>{{ company.name }}</strong>
                     <span>ID #{{ company.id }}</span>
                   </div>
-
                 </div>
               </td>
 
@@ -126,7 +111,8 @@
                   <img
                     [src]="getImageUrl(company.backgroundImageUrl)"
                     class="company-background"
-                    alt="Company background">
+                    alt="Company background"
+                  />
                 } @else {
                   <span class="muted-text">Not uploaded</span>
                 }
@@ -135,28 +121,29 @@
               <!-- Actions -->
               <td>
                 <div class="action-buttons">
-
+                  <!-- Single-click Edit -->
                   <a
                     [routerLink]="['/companies/edit', company.id]"
                     class="icon-action edit-action"
-                    title="Edit company">
+                    title="Edit company"
+                  >
                     ✎
                   </a>
 
+                  <!-- Single-click Delete -->
                   <button
                     type="button"
                     class="icon-action delete-action"
                     title="Delete company"
-                    (click)="deleteCompany(company.id)">
+                    (click)="$event.stopPropagation(); deleteCompany(company.id)"
+                    (dblclick)="$event.stopPropagation()"
+                  >
                     ×
                   </button>
-
                 </div>
               </td>
-
             </tr>
           } @empty {
-
             <tr>
               <td colspan="8">
                 <div class="empty-state">
@@ -170,24 +157,16 @@
                 </div>
               </td>
             </tr>
-
           }
-
         </tbody>
-
       </table>
-
     </div>
 
     <div class="table-footer">
       <span>
         Showing <strong>{{ companies().length }}</strong> registered companies
       </span>
-      <span class="footer-indicator">
-        <span></span> Directory updated
-      </span>
+      <span class="footer-indicator"> <span></span> Directory updated </span>
     </div>
-
   </section>
-
 </div>

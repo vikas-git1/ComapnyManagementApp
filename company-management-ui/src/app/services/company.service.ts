@@ -1,4 +1,3 @@
-
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -8,10 +7,9 @@ import { environment } from '../../environments/environment';
 export type CompanyPayload = Omit<Company, 'id'>;
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CompanyService {
-
   private apiUrl = `${environment.apiUrl}/Company`;
 
   constructor(private http: HttpClient) {}
